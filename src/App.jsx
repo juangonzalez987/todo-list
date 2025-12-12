@@ -12,7 +12,6 @@ export default function App() {
   const [tareas, setTareas] = useState([]);
   const [input, setInput] = useState("");
 
-  // 🔹 Escuchar tareas en tiempo real desde Firestore
   useEffect(() => {
     const unsubscribe = listenTasks((tasks) => {
       setTareas(tasks);
@@ -21,26 +20,21 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
-  // 🔹 Agregar tarea
   const agregarTarea = async () => {
     if (!input.trim()) return;
-
     await addTask(input.trim());
     setInput("");
   };
 
-  // 🔹 Cambiar completado
   const toggleCompleted = (id) => {
     const tarea = tareas.find((t) => t.id === id);
     updateTaskById(id, { completed: !tarea.completed });
   };
 
-  // 🔹 Eliminar tarea
   const eliminarTarea = (id) => {
     deleteTaskById(id);
   };
 
-  // 🔹 Iniciar edición
   const iniciarEdicion = (id) => {
     setTareas(
       tareas.map((t) =>
@@ -49,7 +43,6 @@ export default function App() {
     );
   };
 
-  // 🔹 Guardar edición
   const guardarEdicion = (id, nuevoTexto) => {
     updateTaskById(id, { text: nuevoTexto });
     setTareas(
@@ -59,7 +52,6 @@ export default function App() {
     );
   };
 
-  // 🔹 Cancelar edición
   const cancelarEdicion = (id) => {
     setTareas(
       tareas.map((t) =>
